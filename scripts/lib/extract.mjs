@@ -124,6 +124,14 @@ function labelWeight(label) {
  * a colon or a line break; prose runs straight on into more characters. That one
  * distinction separates the real period from every quoted date on the page.
  */
+/**
+ * What follows a label when it heads the period rather than sits in a sentence:
+ * a colon, a line break, or the date itself. 群益 lays its periods out as
+ * "活動期間01.01 — 02.28" with the label and the date side by side; prose runs
+ * on into words instead ("活動期間全新戶或…").
+ */
+const HEADING = /^\s*(?:[：:︰\n]|\d)/;
+
 export function pickPeriod(text, flat) {
   const found = [];
   for (const m of text.matchAll(PERIOD_LABEL)) {
@@ -134,21 +142,22 @@ export function pickPeriod(text, flat) {
     found.push({
       ...range,
       label: m[0],
-      heading: /^\s*[：:︰\n]/.test(after),
+      heading: HEADING.test(after),
       weight: labelWeight(m[0]),
       definitional: DEFINITION_CONTEXT.test(after.slice(0, 70)),
     });
   }
 
   if (found.length) {
+    borrowYears(found, scanRanges(flat));
     const ranked = rank(found);
-    const best = ranked[0];
+    const best = umbrella(ranked);
     return {
       start: best.start,
       end: best.end,
       raw: `${best.label} ${best.raw}`.trim(),
       source: 'labelled',
-      ambiguous: isCoinFlip(ranked),
+      ambiguous: isCoinFlip([best, ...ranked.filter((r) => r !== best)]),
     };
   }
 
@@ -178,7 +187,67 @@ function isCoinFlip(ranked) {
   const [a, b] = ranked;
   if (!b) return false;
   if (a.start === b.start && a.end === b.end) return false;
+  // One range inside the other is a campaign and one of its parts, not a choice.
+  if (contains(a, b) || contains(b, a)) return false;
   return Boolean(a.heading) === Boolean(b.heading) && (a.weight ?? 0) === (b.weight ?? 0);
+}
+
+function contains(outer, inner) {
+  return Boolean(
+    outer.start && outer.end && inner.start && inner.end &&
+      outer.start <= inner.start && outer.end >= inner.end
+  );
+}
+
+/**
+ * A page that runs several parts under one campaign heads each part with its own
+ * period. 永豐's 2026Q4 CME page opens with "任務期間 2026/10/01 ~ 12/31" and
+ * then gives 活動五 its own "活動時間: 10月30日~11月30日"; the 活動 label
+ * outweighs 任務, so the fifth part's month was read as the whole campaign and
+ * buried it as 已結束 while it still had a month to run.
+ *
+ * So when another equally-headed campaign-level period (活動／競賽／任務／贈獎 —
+ * not 抽獎 or 報名, which can be long registration windows) encloses the winner,
+ * the enclosing one is the campaign. The tightest enclosure wins, in case a page
+ * nests deeper than two levels.
+ */
+function umbrella(ranked) {
+  const top = ranked[0];
+  if (top.definitional) return top;
+  const outers = ranked.filter(
+    (r) =>
+      r !== top &&
+      Boolean(r.heading) === Boolean(top.heading) &&
+      !r.definitional &&
+      (r.weight ?? 0) >= 2 &&
+      contains(r, top) &&
+      !(r.start === top.start && r.end === top.end)
+  );
+  if (!outers.length) return top;
+  const span = (r) => Date.parse(r.end) - Date.parse(r.start);
+  return outers.sort((a, b) => span(a) - span(b))[0];
+}
+
+/**
+ * A range written without a year ("2/2—2/11", "01.01 — 02.28") is dated in the
+ * current year by parseRange, which is wrong for anything announced ahead of the
+ * new year. 群益's 新春 campaign page states its periods as "活動期間01.01 — 02.28"
+ * and, further down, "活動期間為 2027 年 1 月 1 日至 2027 年 2 月 28 日" — read
+ * as 2026 it had already ended in February, although it had not started yet.
+ *
+ * When the same month-day range is written out with years elsewhere on the page,
+ * those years are taken. Nothing is guessed when no such twin exists.
+ */
+function borrowYears(found, scanned) {
+  const dated = [...found, ...scanned].filter((r) => !r.yearless && !r.definitional && r.start && r.end);
+  for (const r of found) {
+    if (!r.yearless || !r.start || !r.end) continue;
+    const twin = dated.find((d) => d.start.slice(5) === r.start.slice(5) && d.end.slice(5) === r.end.slice(5));
+    if (!twin) continue;
+    r.start = twin.start;
+    r.end = twin.end;
+    r.yearless = false;
+  }
 }
 
 function rank(list) {
@@ -290,7 +359,8 @@ function parseRange(window) {
     const start = toISODate(m[1], { year });
     let end = toISODate(m[2], { year });
     if (start && end && end < start) end = toISODate(m[2], { year: year + 1 });
-    return { start, end, raw: clean(m[0]) };
+    // The year is an assumption; pickPeriod may replace it from elsewhere on the page.
+    return { start, end, raw: clean(m[0]), yearless: true };
   }
 
   m = new RegExp(`(${DATE})`).exec(window);

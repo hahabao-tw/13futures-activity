@@ -131,6 +131,26 @@ export function statusOf(period, today = TODAY()) {
   return 'active';
 }
 
+/**
+ * A campaign this run did not find again. It keeps its history, counts one more
+ * miss, and is retired once it has been missing MISSES_BEFORE_ENDED runs in a row.
+ *
+ * `suspect` is cleared here: it means "still on the front-page carousel, yet read
+ * as ended", and a campaign that was not found at all is plainly not on the
+ * carousel any more. Carrying the flag over left 元大's 股期積分爭霸賽 marked ⚠
+ * for months after the banner came down, although its period had been read right.
+ */
+export function carryMissed(before, missesBeforeEnded, today = TODAY()) {
+  const misses = (before.misses ?? 0) + 1;
+  const gone = misses >= missesBeforeEnded;
+  const status = before.period?.end
+    ? statusOf(before.period, today)
+    : gone
+      ? 'ended'
+      : before.status ?? 'unknown';
+  return { ...before, misses, status, offline: gone, suspect: false };
+}
+
 function monthsBetween(from, to) {
   const a = new Date(from);
   const b = new Date(to);
