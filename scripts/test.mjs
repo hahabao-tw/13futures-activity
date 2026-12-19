@@ -132,6 +132,52 @@ test('「活動期間」勝過「抽獎期間」', () => {
   assert.equal(p.end, '2026-12-31');
 });
 
+test('沒寫年份的期間，向同頁寫了年份的同一段借年份（群益 新春不打烊）', () => {
+  // Read as 2026 this pre-announced campaign "ended" in February 2026.
+  const p = period(
+    '交易累計:2/1—2/10;抽獎日期:2/2—2/11。\n' +
+      '活動期間01.01 — 02.28\nTHE JOURNEY BEGINS\n' +
+      '活動期間02.01 — 02.10\n大戶禮 / 達標即享\n' +
+      '新春不打烊開戶啟程禮、首筆交易禮活動期間為 2027 年 1 月 1 日至\n2027 年 2 月 28 日。'
+  );
+  assert.equal(p.start, '2027-01-01');
+  assert.equal(p.end, '2027-02-28');
+  assert.equal(p.ambiguous, false);
+  assert.equal(statusOf(p, '2026-12-19'), 'upcoming');
+});
+
+test('同頁找不到月日相同、寫了年份的區間時，不借年份', () => {
+  // Only an exact month-day twin lends its years; a nearby range that merely
+  // overlaps (here last season's) must not.
+  const year = new Date().getFullYear();
+  const p = period('上一季:2025/01/01-2025/03/31\n活動期間01.01 — 02.28');
+  assert.equal(p.start, `${year}-01-01`);
+  assert.equal(p.end, `${year}-02-28`);
+});
+
+test('總期間包住子活動的期間時，取總期間（永豐 2026Q4 CME）', () => {
+  const p = period(
+    '任務期間\n2026/10/01 ~ 12/31\n海外期貨及選擇權都可以參加\n' +
+      '活動五|期貨大富翁達標(限量100組)\n期貨大富翁達標,加碼送 500 元商品卡+贈 3C 豪禮\n活動時間: 10月30日~11月30日'
+  );
+  assert.equal(p.start, '2026-10-01');
+  assert.equal(p.end, '2026-12-31');
+  assert.equal(p.ambiguous, false);
+});
+
+test('分階段賽程落在活動期間內，不算多義', () => {
+  const p = period('活動期間:2026/8/1 至 2026/11/30\n初賽:\n活動時間:2026/9/1-10/15\n決賽:\n活動時間:2026/10/16-11/15');
+  assert.equal(p.start, '2026-08-01');
+  assert.equal(p.end, '2026-11-30');
+  assert.equal(p.ambiguous, false);
+});
+
+test('抽獎期間不會被當成總期間往外擴', () => {
+  const p = period('活動期間:2026/10/01-2026/10/31\n抽獎期間:2026/09/01-2026/12/31');
+  assert.equal(p.start, '2026-10-01');
+  assert.equal(p.end, '2026-10-31');
+});
+
 /* ---------- rewards ---------- */
 
 test('讀出最高獎勵', () => {
