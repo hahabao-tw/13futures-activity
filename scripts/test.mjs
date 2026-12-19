@@ -248,6 +248,17 @@ test('反詐騙專區不進候選', () => {
   assert.equal(preScreen({ url: 'https://www.example.com.tw/anti-fraud/', label: '反詐騙專區', pic: 'p.png', area: 'carousel' }, broker), null);
 });
 
+test('新聞網站的報導不進候選（富邦 2025數位金融獎）', () => {
+  const c = { url: 'https://www.chinatimes.com/newspapers/20251029000463-260210?chdtv', label: '', pic: 'p.jpg', area: 'carousel' };
+  assert.equal(preScreen(c, broker), null);
+  assert.equal(preScreen({ ...c, url: 'https://money.udn.com/money/story/5612/1' }, broker), null);
+});
+
+test('網域只是剛好包含新聞站名稱時不受影響', () => {
+  const c = preScreen({ url: 'https://event.notudn.com.tw/promo/2026/', label: '', pic: 'bn.jpg', area: 'carousel' }, broker);
+  assert.notEqual(c, null);
+});
+
 test('活動路徑進候選並標記 onEventUrl', () => {
   const c = preScreen({ url: 'https://www.example.com.tw/promo/2026/', label: '', pic: 'bn.jpg', area: 'carousel' }, broker);
   assert.equal(c.hints.onEventUrl, true);
@@ -262,6 +273,16 @@ test('得獎新聞稿不算活動', () => {
     title: '雙冠榮耀！凱基期貨榮獲期貨鑽石獎第一名',
     h1: [],
     text: '榮獲肯定，持續舉辦活動滿足小資族群需求並提升市場參與度，優惠回饋。',
+    via: 'http',
+  });
+  assert.equal(v.ok, false);
+});
+
+test('沒寫「榮獲」的得獎報導標題也不算活動', () => {
+  const v = classify(candidate, {
+    title: '2025數位金融獎》富邦期貨 韌性聯防機制 優化交易品質 - 產業特刊 - 工商時報',
+    h1: [],
+    text: '富邦期貨推出多項優惠活動，回饋新戶，提升交易品質。'.repeat(5),
     via: 'http',
   });
   assert.equal(v.ok, false);

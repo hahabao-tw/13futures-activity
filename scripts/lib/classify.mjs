@@ -23,8 +23,21 @@ const NEVER = [
   /樂齡|公平待客|金融友善|無障礙/i,
 ];
 
-/** Award coverage looks like a campaign banner but is news. */
-const AWARD_NEWS = /(榮獲|獲獎|得獎肯定|奪下|蟬聯|勇奪|再獲獎|頒獎典禮|評鑑肯定)/;
+/**
+ * Award coverage looks like a campaign banner but is news. The award names catch
+ * headlines that never say 榮獲: 富邦 linked "2025數位金融獎》富邦期貨 韌性聯防機制
+ * … 產業特刊 工商時報" from its carousel.
+ */
+const AWARD_NEWS =
+  /(榮獲|獲獎|得獎肯定|奪下|蟬聯|勇奪|再獲獎|頒獎典禮|評鑑肯定|金融獎|鑽石獎|卓越獎|金彝獎|產業特刊|專刊報導)/;
+
+/**
+ * News sites. Brokers link press coverage from their carousels, and an article
+ * about a broker is full of 活動／優惠 words without ever being a campaign. No
+ * broker runs its campaigns on a newspaper's domain.
+ */
+const NEWS_HOSTS =
+  /(^|\.)(chinatimes\.com|ctee\.com\.tw|udn\.com|cnyes\.com|ltn\.com\.tw|ettoday\.net|setn\.com|cna\.com\.tw|storm\.mg|businesstoday\.com\.tw|wealth\.com\.tw|moneydj\.com|nownews\.com|tvbs\.com\.tw|news\.yahoo\.com|news\.pts\.org\.tw|mirrormedia\.mg|ctwant\.com|bnext\.com\.tw)$/i;
 
 /** Generic campaign URL shapes, on top of each broker's own patterns. */
 const EVENT_URL =
@@ -81,6 +94,7 @@ export function preScreen(candidate, broker) {
   const path = parsed.pathname.replace(/\/(index|default)\.(html?|do|aspx|jsp)$/i, '/');
   if (path === '/' || path === '' || sameAsHome(url, broker.home)) return null;
   if (DEAD_HOSTS.test(host)) return null;
+  if (NEWS_HOSTS.test(host)) return null;
   if (/taifex\.com\.tw|twse\.com\.tw|tpex\.org\.tw|sfi\.org\.tw|twsa\.org\.tw|gov\.tw/i.test(host)) {
     return null;
   }

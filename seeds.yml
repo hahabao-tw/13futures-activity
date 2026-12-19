@@ -24,5 +24,8 @@ override: []
 #   maxValue: 30000
 #   periodText: 2026/07/01～09/30
 
-block: []
+block:
+  # 富邦首頁曾連到的工商時報得獎報導，不是活動。新聞網域已在 classify.mjs 擋掉，
+  # 這一行是讓 data.json 裡的舊紀錄下一輪就下架，不必等它過期。
+  - https://www.chinatimes.com/newspapers/20251029000463-260210?chdtv
 # - https://www.example.com.tw/not-a-campaign
