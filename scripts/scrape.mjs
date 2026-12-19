@@ -16,7 +16,7 @@ import { extract } from './lib/extract.mjs';
 import { readLanding } from './lib/landing.mjs';
 import { mapPool, withTimeout } from './lib/pool.mjs';
 import { applyOverride, loadSeeds } from './lib/seeds.mjs';
-import { TODAY, canonicalUrl, hash, statusOf } from './lib/util.mjs';
+import { TODAY, canonicalUrl, carryMissed, hash, statusOf } from './lib/util.mjs';
 
 const OUT_FILE = new URL('../site/data.json', import.meta.url);
 const STATUS_FILE = new URL('../site/status.json', import.meta.url);
@@ -355,15 +355,9 @@ function merge(current) {
       out.push(before);
       continue;
     }
-    const misses = (before.misses ?? 0) + 1;
-    const gone = misses >= MISSES_BEFORE_ENDED;
-    const status = before.period?.end
-      ? statusOf(before.period)
-      : gone
-        ? 'ended'
-        : before.status ?? 'unknown';
-    if (status === 'ended' && daysSince(before.lastSeen) > KEEP_ENDED_DAYS) continue;
-    out.push({ ...before, misses, status, offline: gone });
+    const carried = carryMissed(before, MISSES_BEFORE_ENDED);
+    if (carried.status === 'ended' && daysSince(before.lastSeen) > KEEP_ENDED_DAYS) continue;
+    out.push(carried);
   }
 
   const perBroker = new Map();

@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { classify, confirm, preScreen } from './lib/classify.mjs';
 import { pickPeriod, pickRewards, pickTitle } from './lib/extract.mjs';
-import { canonicalUrl, cleanBlock, clean, statusOf } from './lib/util.mjs';
+import { canonicalUrl, carryMissed, cleanBlock, clean, statusOf } from './lib/util.mjs';
 
 let passed = 0;
 let failed = 0;
@@ -277,6 +277,30 @@ test('真期間才判進行中／已結束', () => {
   assert.equal(statusOf({ start: '2000-01-01', end: '2000-02-01' }), 'ended');
   assert.equal(statusOf({ start: '2000-01-01', end: '2999-01-01' }), 'active');
   assert.equal(statusOf({ start: '2999-01-01', end: '2999-02-01' }), 'upcoming');
+});
+
+test('從輪播消失的活動不再標記 suspect（元大 股期積分爭霸賽）', () => {
+  // The ⚠ means "on the carousel yet read as ended"; once the banner is gone the
+  // contradiction is gone too, and the correctly read period keeps it 已結束.
+  const before = {
+    period: { start: '2026-06-15', end: '2026-09-15', source: 'labelled' },
+    misses: 16,
+    status: 'ended',
+    promoted: true,
+    suspect: true,
+  };
+  const after = carryMissed(before, 2, '2026-12-19');
+  assert.equal(after.suspect, false);
+  assert.equal(after.status, 'ended');
+  assert.equal(after.misses, 17);
+  assert.equal(after.offline, true);
+});
+
+test('沒有起訖的活動，連續抓不到才判定結束', () => {
+  const once = carryMissed({ period: {}, misses: 0, status: 'unknown' }, 2, '2026-12-19');
+  assert.equal(once.status, 'unknown');
+  assert.equal(once.offline, false);
+  assert.equal(carryMissed(once, 2, '2026-12-19').status, 'ended');
 });
 
 test('追蹤參數不影響活動識別', () => {
