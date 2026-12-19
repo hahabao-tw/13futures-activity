@@ -5,14 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <title>期貨商活動看板</title>
-    <meta name="description" content="彙整 13 家期貨商官網正在舉辦的交易活動與開戶優惠。" />
+    <meta name="description" content="彙整 13 家期貨商官網正在舉辦的交易活動與開戶優惠，以月曆呈現各活動期間。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap"
+    />
     <link rel="stylesheet" href="style.css" />
     <link
       rel="icon"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🎁</text></svg>"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='5' width='26' height='24' rx='4' fill='%23fff' stroke='%231E2A4A' stroke-width='2'/><rect x='3' y='5' width='26' height='8' rx='4' fill='%23C8102E'/><rect x='3' y='9' width='26' height='4' fill='%23C8102E'/><text x='16' y='26' font-size='12' font-family='Arial' font-weight='700' text-anchor='middle' fill='%231E2A4A'>期</text></svg>"
     />
     <script>
       // Applied before first paint so the page never flashes the wrong theme.
+      // Light is the default: the board is read at a desk in daylight. A saved
+      // choice wins, and so does a system that asks for dark.
       (() => {
         const saved = localStorage.getItem('theme');
         const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
@@ -22,65 +30,67 @@
     </script>
   </head>
   <body>
-    <header class="top">
-      <div class="bar">
-        <a class="brand" href="./">
-          <span class="brand-mark">期</span>
-          <span>期貨商活動看板</span>
-        </a>
-        <div class="tools">
-          <div class="sizer" role="group" aria-label="字體大小">
-            <button type="button" data-size-step="-1" aria-label="縮小字體">A−</button>
-            <span class="sizer-now" id="size-now">中</span>
-            <button type="button" data-size-step="1" aria-label="放大字體">A+</button>
-          </div>
-          <button type="button" class="theme" id="theme" aria-label="切換日夜模式"></button>
-        </div>
-      </div>
+    <a class="skip" href="#main">跳到活動內容</a>
 
-      <div class="hero">
-        <h1>正在舉辦的期貨商活動</h1>
-        <p class="lede">
-          13 家期貨商官網的交易活動與開戶優惠，每個上班日自動更新。
-          <strong>活動辦法與獎勵請以各期貨商官網公告為準。</strong>
-        </p>
-        <div class="counts" id="counts"></div>
+    <header class="binding">
+      <a class="brand" href="./">期貨商活動看板</a>
+      <nav class="views" id="views" aria-label="檢視方式">
+        <button type="button" data-view="calendar" aria-pressed="true">月曆</button>
+        <button type="button" data-view="list" aria-pressed="false">清單</button>
+        <button type="button" data-view="cards" aria-pressed="false">卡片</button>
+      </nav>
+      <p class="health" id="health" role="status"></p>
+      <div class="prefs">
+        <div class="sizer" role="group" aria-label="字體大小">
+          <button type="button" data-size-step="-1" aria-label="縮小字體">A−</button>
+          <span class="sizer-now" id="size-now" aria-live="polite">中</span>
+          <button type="button" data-size-step="1" aria-label="放大字體">A+</button>
+        </div>
+        <button type="button" class="theme" id="theme" aria-label="切換日夜模式">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z" /></svg>
+        </button>
       </div>
     </header>
 
-    <nav class="tabs" id="tabs" aria-label="檢視方式">
-      <button class="tab is-on" data-view="timeline">時間軸</button>
-      <button class="tab" data-view="cards">卡片</button>
-    </nav>
-
-    <section class="filters" id="filters">
-      <div class="filter-group" data-filter="status">
-        <span class="filter-label">狀態</span>
-        <button class="chip is-on" data-value="live">進行中</button>
-        <button class="chip" data-value="all">全部</button>
-        <button class="chip" data-value="ended">已結束</button>
-      </div>
-      <div class="filter-group" data-filter="audience">
-        <span class="filter-label">對象</span>
-        <button class="chip is-on" data-value="all">不限</button>
-        <button class="chip" data-value="新戶">新戶可參加</button>
-      </div>
-      <div class="filter-group" data-filter="sort">
-        <span class="filter-label">排序</span>
-        <button class="chip is-on" data-value="end">依結束日</button>
-        <button class="chip" data-value="value">依最高獎勵</button>
-        <button class="chip" data-value="broker">依期貨商</button>
+    <section class="today" aria-label="今天與到期摘要">
+      <div class="leaf" id="leaf" aria-hidden="true"></div>
+      <div class="digest">
+        <h1 id="headline">期貨商活動看板</h1>
+        <p class="tally" id="tally"></p>
+        <div class="controls" id="controls">
+          <div class="seg" role="group" aria-label="活動狀態" data-filter="status">
+            <button type="button" data-value="live" aria-pressed="true">進行中＋即將開始</button>
+            <button type="button" data-value="all" aria-pressed="false">全部</button>
+            <button type="button" data-value="ended" aria-pressed="false">已結束</button>
+          </div>
+          <div class="seg" role="group" aria-label="參加對象" data-filter="audience">
+            <button type="button" data-value="all" aria-pressed="true">不限對象</button>
+            <button type="button" data-value="新戶" aria-pressed="false">新戶可參加</button>
+          </div>
+          <label class="sort">
+            <span>排序</span>
+            <select id="sort">
+              <option value="end">依結束日</option>
+              <option value="value">依最高獎勵</option>
+              <option value="broker">依期貨商</option>
+            </select>
+          </label>
+        </div>
       </div>
     </section>
 
-    <main id="main"></main>
+    <nav class="brokers" id="brokers" aria-label="依期貨商篩選"></nav>
+
+    <main id="main" tabindex="-1">
+      <p class="loading">讀取活動資料中…</p>
+    </main>
 
     <footer class="foot">
       <p id="updated"></p>
       <p>
-        資料取自各期貨商官網公開頁面，由程式自動判讀，可能有誤判或遺漏；
-        僅發布於社群平台的活動不在收錄範圍。實際活動辦法、期間與獎勵，
-        以各期貨商官方公告為準。
+        資料取自各期貨商官網公開頁面，由程式自動判讀，可能有誤判或遺漏；僅發布於社群平台的活動不在收錄範圍。
+        實際活動辦法、期間與獎勵，以各期貨商官方公告為準。
       </p>
     </footer>
 
