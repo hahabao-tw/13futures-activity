@@ -1,0 +1,1065 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T14:55:14+00:00",
+  "title": "Design System: 期貨商活動看板",
+  "seededFrom": {
+    "seed": "seed:165d332625a59ffd",
+    "form": "own candidate #1（掛牆交易月曆），以 IMPECCABLE'S PICK 選中",
+    "handId": "321eae8ce656704258e5f85c99688244",
+    "poolRevision": "c3b204a1eed6",
+    "scope": "direction",
+    "mode": "operate"
+  },
+  "extensions": {
+    "colorMeta": {
+      "wall": {
+        "role": "neutral",
+        "displayName": "牆面 Wall",
+        "canonical": "#f4f2ec",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272624",
+          "#464541",
+          "#686661",
+          "#8b8984",
+          "#afaeaa",
+          "#d2d1cd",
+          "#efeeeb"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "日曆紙 Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "紙背 Paper 2",
+        "canonical": "#faf8f3",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#272624",
+          "#464542",
+          "#676662",
+          "#8b8985",
+          "#afaeaa",
+          "#d2d1ce",
+          "#efeeec"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "墨 Ink",
+        "canonical": "#1a1d26",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#24262c",
+          "#42454d",
+          "#626670",
+          "#858993",
+          "#aaaeb7",
+          "#ced1d8",
+          "#eceef5"
+        ]
+      },
+      "mute": {
+        "role": "neutral",
+        "displayName": "淡墨 Mute",
+        "canonical": "#5a5f6e",
+        "tonalRamp": [
+          "#090b10",
+          "#23262e",
+          "#414550",
+          "#616674",
+          "#848997",
+          "#a9aeba",
+          "#cdd1db",
+          "#ebeef7"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "格線 Rule",
+        "canonical": "#e3e0d8",
+        "tonalRamp": [
+          "#0c0b09",
+          "#282622",
+          "#474540",
+          "#68665f",
+          "#8b8982",
+          "#b0aea8",
+          "#d3d1cc",
+          "#f0eeea"
+        ]
+      },
+      "rule-soft": {
+        "role": "neutral",
+        "displayName": "細格線 Rule Soft",
+        "canonical": "#eeebe4",
+        "tonalRamp": [
+          "#0c0b09",
+          "#282623",
+          "#474540",
+          "#686660",
+          "#8b8983",
+          "#b0aea9",
+          "#d2d1cd",
+          "#f0eeeb"
+        ]
+      },
+      "binding": {
+        "role": "primary",
+        "displayName": "裝訂深藍 Binding Navy",
+        "canonical": "#1e2a4a",
+        "tonalRamp": [
+          "#060a18",
+          "#1e263a",
+          "#39445f",
+          "#576588",
+          "#7a89ab",
+          "#a1aecc",
+          "#c6d1ea",
+          "#e5eeff"
+        ]
+      },
+      "binding-2": {
+        "role": "primary",
+        "displayName": "裝訂次藍 Binding Navy 2",
+        "canonical": "#2b3a63",
+        "tonalRamp": [
+          "#050a1a",
+          "#1c253e",
+          "#374465",
+          "#54658f",
+          "#7788b2",
+          "#9eadd2",
+          "#c4d1ef",
+          "#e4eeff"
+        ]
+      },
+      "binding-ink": {
+        "role": "primary",
+        "displayName": "裝訂白字 Binding Ink",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "binding-mute": {
+        "role": "primary",
+        "displayName": "裝訂淡字 Binding Mute",
+        "canonical": "#c9d2ea",
+        "tonalRamp": [
+          "#080b12",
+          "#222632",
+          "#3f4554",
+          "#5e667a",
+          "#81899d",
+          "#a7aebf",
+          "#cbd1df",
+          "#eaeefa"
+        ]
+      },
+      "red": {
+        "role": "secondary",
+        "displayName": "國曆紅 Almanac Red",
+        "canonical": "#c8102e",
+        "tonalRamp": [
+          "#290000",
+          "#560002",
+          "#880016",
+          "#bd132c",
+          "#e44d53",
+          "#ff8280",
+          "#ffafab",
+          "#ffd4cf"
+        ]
+      },
+      "red-ink": {
+        "role": "secondary",
+        "displayName": "國曆紅墨 Almanac Red Ink",
+        "canonical": "#b00e28",
+        "tonalRamp": [
+          "#270000",
+          "#530007",
+          "#830b1c",
+          "#b62733",
+          "#dd5659",
+          "#fa8785",
+          "#ffb3af",
+          "#ffd7d2"
+        ]
+      },
+      "red-wash": {
+        "role": "secondary",
+        "displayName": "週末淡紅 Weekend Wash",
+        "canonical": "#fbf1f1",
+        "tonalRamp": [
+          "#0d0a0a",
+          "#2a2525",
+          "#4a4343",
+          "#6c6464",
+          "#8f8787",
+          "#b3acac",
+          "#d5cfcf",
+          "#f2eded"
+        ]
+      },
+      "green": {
+        "role": "tertiary",
+        "displayName": "進行綠 Active Green",
+        "canonical": "#2e7d4f",
+        "tonalRamp": [
+          "#001103",
+          "#003016",
+          "#155230",
+          "#2d774b",
+          "#579a6f",
+          "#86bd98",
+          "#b1debf",
+          "#d4f9df"
+        ]
+      },
+      "settle": {
+        "role": "tertiary",
+        "displayName": "結算綠 Settlement Green",
+        "canonical": "#2f7a52",
+        "tonalRamp": [
+          "#001104",
+          "#012f19",
+          "#185134",
+          "#307650",
+          "#599974",
+          "#87bc9c",
+          "#b2ddc2",
+          "#d5f9e2"
+        ]
+      },
+      "warn": {
+        "role": "tertiary",
+        "displayName": "警示橘 Warn Amber",
+        "canonical": "#b45309",
+        "tonalRamp": [
+          "#200000",
+          "#481200",
+          "#742c00",
+          "#a24800",
+          "#c76e3a",
+          "#e6996f",
+          "#ffc09e",
+          "#ffe1c5"
+        ]
+      },
+      "warn-wash": {
+        "role": "tertiary",
+        "displayName": "警示底 Warn Wash",
+        "canonical": "#fff6e8",
+        "tonalRamp": [
+          "#0d0b07",
+          "#2a261f",
+          "#4a443b",
+          "#6c655a",
+          "#8f887d",
+          "#b3ada3",
+          "#d5d0c8",
+          "#f2eee7"
+        ]
+      },
+      "bad": {
+        "role": "tertiary",
+        "displayName": "失敗紅 Fetch-fail Red",
+        "canonical": "#b00e28",
+        "tonalRamp": [
+          "#270000",
+          "#530007",
+          "#830b1c",
+          "#b62733",
+          "#dd5659",
+          "#fa8785",
+          "#ffb3af",
+          "#ffd7d2"
+        ]
+      },
+      "hatch": {
+        "role": "neutral",
+        "displayName": "斜紋底 Hatch",
+        "canonical": "#eef1f7",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#252629",
+          "#434549",
+          "#64666b",
+          "#87898e",
+          "#acaeb2",
+          "#cfd1d4",
+          "#edeef1"
+        ]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "焦點框 Focus",
+        "canonical": "#1e2a4a",
+        "tonalRamp": [
+          "#060a18",
+          "#1e263a",
+          "#39445f",
+          "#576588",
+          "#7a89ab",
+          "#a1aecc",
+          "#c6d1ea",
+          "#e5eeff"
+        ]
+      },
+      "wall-dark": {
+        "role": "neutral",
+        "displayName": "牆面 Wall（深色）",
+        "canonical": "#101319",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#24262b",
+          "#42454b",
+          "#62666d",
+          "#858991",
+          "#abaeb4",
+          "#ced1d6",
+          "#eceef3"
+        ]
+      },
+      "paper-dark": {
+        "role": "neutral",
+        "displayName": "日曆紙 Paper（深色）",
+        "canonical": "#181c25",
+        "tonalRamp": [
+          "#090b0f",
+          "#24262c",
+          "#41454d",
+          "#616671",
+          "#848994",
+          "#aaaeb7",
+          "#cdd1d9",
+          "#ebeef5"
+        ]
+      },
+      "paper-2-dark": {
+        "role": "neutral",
+        "displayName": "紙背 Paper 2（深色）",
+        "canonical": "#1d222c",
+        "tonalRamp": [
+          "#090b0f",
+          "#23262d",
+          "#41454e",
+          "#606672",
+          "#848995",
+          "#a9aeb8",
+          "#cdd1d9",
+          "#ebeff5"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "墨 Ink（深色）",
+        "canonical": "#e9eaef",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#262629",
+          "#444548",
+          "#65666a",
+          "#88898d",
+          "#adaeb1",
+          "#d0d1d4",
+          "#eeeef1"
+        ]
+      },
+      "mute-dark": {
+        "role": "neutral",
+        "displayName": "淡墨 Mute（深色）",
+        "canonical": "#a4aaba",
+        "tonalRamp": [
+          "#090b10",
+          "#23262e",
+          "#414550",
+          "#616674",
+          "#848997",
+          "#a9aeba",
+          "#cdd1db",
+          "#ebeef7"
+        ]
+      },
+      "rule-dark": {
+        "role": "neutral",
+        "displayName": "格線 Rule（深色）",
+        "canonical": "#2d3341",
+        "tonalRamp": [
+          "#090b11",
+          "#23262f",
+          "#404551",
+          "#5f6675",
+          "#838998",
+          "#a8aebb",
+          "#ccd1dc",
+          "#eaeef8"
+        ]
+      },
+      "rule-soft-dark": {
+        "role": "neutral",
+        "displayName": "細格線 Rule Soft（深色）",
+        "canonical": "#242a36",
+        "tonalRamp": [
+          "#090b10",
+          "#23262e",
+          "#40454f",
+          "#606673",
+          "#838997",
+          "#a8aeba",
+          "#ccd1db",
+          "#eaeff7"
+        ]
+      },
+      "binding-dark": {
+        "role": "primary",
+        "displayName": "裝訂深藍 Binding Navy（深色）",
+        "canonical": "#0b1020",
+        "tonalRamp": [
+          "#080b12",
+          "#222631",
+          "#3f4554",
+          "#5e6679",
+          "#82899c",
+          "#a7aebf",
+          "#cbd1df",
+          "#eaeefa"
+        ]
+      },
+      "binding-2-dark": {
+        "role": "primary",
+        "displayName": "裝訂次藍 Binding Navy 2（深色）",
+        "canonical": "#1f2a47",
+        "tonalRamp": [
+          "#060b17",
+          "#1f2638",
+          "#3a445d",
+          "#596585",
+          "#7c89a8",
+          "#a2aec9",
+          "#c7d1e8",
+          "#e6eeff"
+        ]
+      },
+      "binding-mute-dark": {
+        "role": "primary",
+        "displayName": "裝訂淡字 Binding Mute（深色）",
+        "canonical": "#b9c3de",
+        "tonalRamp": [
+          "#080b13",
+          "#212633",
+          "#3e4556",
+          "#5d657c",
+          "#80899f",
+          "#a6aec1",
+          "#cad1e1",
+          "#e9eefc"
+        ]
+      },
+      "red-dark": {
+        "role": "secondary",
+        "displayName": "國曆紅 Almanac Red（深色）",
+        "canonical": "#d62a46",
+        "tonalRamp": [
+          "#280000",
+          "#56000a",
+          "#870020",
+          "#bc1537",
+          "#e24e5c",
+          "#ff8288",
+          "#ffafb1",
+          "#ffd4d4"
+        ]
+      },
+      "red-ink-dark": {
+        "role": "secondary",
+        "displayName": "國曆紅墨 Almanac Red Ink（深色）",
+        "canonical": "#ff8595",
+        "tonalRamp": [
+          "#210004",
+          "#4a0819",
+          "#772233",
+          "#a73c4f",
+          "#cc6372",
+          "#eb909a",
+          "#ffb9c0",
+          "#ffdbe1"
+        ]
+      },
+      "green-dark": {
+        "role": "tertiary",
+        "displayName": "進行綠 Active Green（深色）",
+        "canonical": "#74c99a",
+        "tonalRamp": [
+          "#001104",
+          "#003019",
+          "#0a5233",
+          "#24774f",
+          "#519b73",
+          "#82be9b",
+          "#aedfc1",
+          "#d2fae1"
+        ]
+      },
+      "settle-dark": {
+        "role": "tertiary",
+        "displayName": "結算綠 Settlement Green（深色）",
+        "canonical": "#4f8f6b",
+        "tonalRamp": [
+          "#001005",
+          "#072e1b",
+          "#1f5036",
+          "#387453",
+          "#5f9877",
+          "#8cbb9e",
+          "#b5dcc4",
+          "#d8f8e4"
+        ]
+      },
+      "warn-dark": {
+        "role": "tertiary",
+        "displayName": "警示橘 Warn Amber（深色）",
+        "canonical": "#f2b25c",
+        "tonalRamp": [
+          "#1a0500",
+          "#3e1d00",
+          "#653a00",
+          "#8f5800",
+          "#b37d2f",
+          "#d3a469",
+          "#f1ca99",
+          "#ffe9c1"
+        ]
+      },
+      "bad-dark": {
+        "role": "tertiary",
+        "displayName": "失敗紅 Fetch-fail Red（深色）",
+        "canonical": "#ff8595",
+        "tonalRamp": [
+          "#210004",
+          "#4a0819",
+          "#772233",
+          "#a73c4f",
+          "#cc6372",
+          "#eb909a",
+          "#ffb9c0",
+          "#ffdbe1"
+        ]
+      },
+      "hatch-dark": {
+        "role": "neutral",
+        "displayName": "斜紋底 Hatch（深色）",
+        "canonical": "#252b38",
+        "tonalRamp": [
+          "#090b11",
+          "#23262f",
+          "#404550",
+          "#5f6674",
+          "#828997",
+          "#a8aeba",
+          "#ccd1db",
+          "#eaeff7"
+        ]
+      },
+      "selected-dark": {
+        "role": "primary",
+        "displayName": "深色選中底 Selected (dark)",
+        "canonical": "#d7ddef",
+        "tonalRamp": [
+          "#090b11",
+          "#23262f",
+          "#414550",
+          "#616674",
+          "#848997",
+          "#a9aeba",
+          "#cdd1db",
+          "#ebeef7"
+        ]
+      },
+      "broker-dcnf": {
+        "role": "broker",
+        "displayName": "大昌期貨 dcnf",
+        "canonical": "#5B5F97",
+        "tonalRamp": [
+          "#08081d",
+          "#212342",
+          "#3d406a",
+          "#5c6096",
+          "#7f84b9",
+          "#a5aad8",
+          "#c9cef4",
+          "#e8ecff"
+        ]
+      },
+      "broker-yuanta": {
+        "role": "broker",
+        "displayName": "元大期貨 yuanta",
+        "canonical": "#C0122C",
+        "tonalRamp": [
+          "#280000",
+          "#550004",
+          "#860018",
+          "#ba1c2e",
+          "#e15154",
+          "#fe8482",
+          "#ffb1ac",
+          "#ffd5d0"
+        ]
+      },
+      "broker-tsfutures": {
+        "role": "broker",
+        "displayName": "台新期貨 tsfutures",
+        "canonical": "#0E7490",
+        "tonalRamp": [
+          "#000e19",
+          "#002c3c",
+          "#004d62",
+          "#16718b",
+          "#4994ae",
+          "#7cb8ce",
+          "#a9daec",
+          "#cef6ff"
+        ]
+      },
+      "broker-spf": {
+        "role": "broker",
+        "displayName": "永豐期貨 spf",
+        "canonical": "#1D5F96",
+        "tonalRamp": [
+          "#000b20",
+          "#022847",
+          "#174871",
+          "#2e6a9f",
+          "#568ec2",
+          "#84b3e0",
+          "#afd6fb",
+          "#d3f3ff"
+        ]
+      },
+      "broker-mega": {
+        "role": "broker",
+        "displayName": "兆豐期貨 mega",
+        "canonical": "#6D4C41",
+        "tonalRamp": [
+          "#140805",
+          "#34211b",
+          "#573e36",
+          "#7e5d53",
+          "#a18176",
+          "#c3a79d",
+          "#e3cbc3",
+          "#feeae3"
+        ]
+      },
+      "broker-concord": {
+        "role": "broker",
+        "displayName": "康和期貨 concord",
+        "canonical": "#6D45A8",
+        "tonalRamp": [
+          "#110125",
+          "#2e164f",
+          "#4f317c",
+          "#734eac",
+          "#9674d0",
+          "#b89dec",
+          "#d9c4ff",
+          "#f5e4ff"
+        ]
+      },
+      "broker-cathay": {
+        "role": "broker",
+        "displayName": "國泰期貨 cathay",
+        "canonical": "#00695C",
+        "tonalRamp": [
+          "#00100c",
+          "#002f28",
+          "#095147",
+          "#237568",
+          "#50988b",
+          "#81bbb0",
+          "#adddd2",
+          "#d2f8f0"
+        ]
+      },
+      "broker-ibff": {
+        "role": "broker",
+        "displayName": "國票期貨 ibff",
+        "canonical": "#3F6212",
+        "tonalRamp": [
+          "#040f00",
+          "#192d01",
+          "#334e14",
+          "#50722b",
+          "#739653",
+          "#9bb981",
+          "#c2dbac",
+          "#e2f7d0"
+        ]
+      },
+      "broker-pfcf": {
+        "role": "broker",
+        "displayName": "統一期貨 pfcf",
+        "canonical": "#A3134F",
+        "tonalRamp": [
+          "#240007",
+          "#4e0020",
+          "#7d133c",
+          "#ae2d5b",
+          "#d4587e",
+          "#f388a4",
+          "#ffb3c9",
+          "#ffd7e8"
+        ]
+      },
+      "broker-fubon": {
+        "role": "broker",
+        "displayName": "富邦期貨 fubon",
+        "canonical": "#0D3F8F",
+        "tonalRamp": [
+          "#000828",
+          "#072452",
+          "#1d4281",
+          "#3564b2",
+          "#5a88d6",
+          "#86aff1",
+          "#b0d2ff",
+          "#d4f0ff"
+        ]
+      },
+      "broker-entrust": {
+        "role": "broker",
+        "displayName": "華南期貨 entrust",
+        "canonical": "#2E7D4F",
+        "tonalRamp": [
+          "#001103",
+          "#003016",
+          "#155230",
+          "#2d774b",
+          "#579a6f",
+          "#86bd98",
+          "#b1debf",
+          "#d4f9df"
+        ]
+      },
+      "broker-kgi": {
+        "role": "broker",
+        "displayName": "凱基期貨 kgi",
+        "canonical": "#B23A0B",
+        "tonalRamp": [
+          "#230000",
+          "#4d0700",
+          "#7b2100",
+          "#ac3b13",
+          "#d26442",
+          "#f09174",
+          "#ffbba2",
+          "#ffddc8"
+        ]
+      },
+      "broker-capital": {
+        "role": "broker",
+        "displayName": "群益期貨 capital",
+        "canonical": "#7D5800",
+        "tonalRamp": [
+          "#160800",
+          "#372200",
+          "#5b3f01",
+          "#825f18",
+          "#a68345",
+          "#c7a977",
+          "#e6cda4",
+          "#ffecca"
+        ]
+      },
+      "broker-fallback": {
+        "role": "broker",
+        "displayName": "未知期貨商 Fallback",
+        "canonical": "#4B5563",
+        "tonalRamp": [
+          "#080b11",
+          "#21272f",
+          "#3e4650",
+          "#5d6775",
+          "#808a98",
+          "#a6afbb",
+          "#cad2dc",
+          "#e9eff7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "leaf-day": {
+        "displayName": "Leaf Day",
+        "purpose": "撕頁上的今天日數字，全站唯一的巨型字。"
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "到期摘要頭條。"
+      },
+      "brand": {
+        "displayName": "Brand",
+        "purpose": "頂欄品牌字。"
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "卡片檢視的期貨商區塊標題。"
+      },
+      "card-title": {
+        "displayName": "Card Title",
+        "purpose": "卡片上的活動名稱。"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "預設內文。"
+      },
+      "table": {
+        "displayName": "Table",
+        "purpose": "清單儲存格。"
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "日期、檔數、金額等 Archivo 等寬數字。"
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "表頭、圖例、撕頁註記。"
+      },
+      "bar-label": {
+        "displayName": "Bar Label",
+        "purpose": "色條、stub、pill 內文字。"
+      },
+      "day-numeral": {
+        "displayName": "Day Numeral",
+        "purpose": "月曆日期列每格的日數字。"
+      }
+    },
+    "shadows": [
+      {
+        "name": "paper-lift",
+        "value": "0 1px 2px rgba(26, 29, 38, 0.06), 0 4px 14px rgba(26, 29, 38, 0.05)",
+        "purpose": "淺色模式：撕頁、月曆、清單、卡片四種紙張。"
+      },
+      {
+        "name": "paper-lift-dark",
+        "value": "0 1px 2px rgba(0, 0, 0, 0.3)",
+        "purpose": "深色模式的紙張浮起。"
+      },
+      {
+        "name": "ambiguous-inset",
+        "value": "inset 0 0 0 1.5px rgba(255, 255, 255, 0.75)",
+        "purpose": "色條上表示讀到多組日期的內框標記。"
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-fade",
+        "value": "0.15s ease",
+        "purpose": "背景、文字色、外框色的 hover／選中過渡；prefers-reduced-motion 時關閉。"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "medium",
+        "value": "60rem"
+      },
+      {
+        "name": "narrow",
+        "value": "40rem"
+      }
+    ],
+    "fontScale": [
+      {
+        "name": "size-0",
+        "value": "13px"
+      },
+      {
+        "name": "size-1",
+        "value": "14.5px"
+      },
+      {
+        "name": "size-2",
+        "value": "16px"
+      },
+      {
+        "name": "size-3",
+        "value": "17.5px"
+      },
+      {
+        "name": "size-4",
+        "value": "19px"
+      }
+    ],
+    "overlays": [
+      {
+        "name": "past",
+        "value": "rgba(244, 242, 236, 0.62)",
+        "dark": "rgba(16, 19, 25, 0.55)",
+        "purpose": "今天以前的日期區遮罩。"
+      },
+      {
+        "name": "red-wash-dark",
+        "value": "rgba(255, 133, 149, 0.07)",
+        "purpose": "深色模式週末欄底。"
+      },
+      {
+        "name": "warn-wash-dark",
+        "value": "rgba(242, 178, 92, 0.1)",
+        "purpose": "深色模式警示段落底。"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "裝訂頂欄分頁 Binding View Tabs",
+      "kind": "nav",
+      "refersTo": "binding",
+      "description": "深藍裝訂條上的月曆／清單／卡片分頁；選中為白底深藍。",
+      "html": "<nav class=\"ds-binding\"><span class=\"ds-brand\">期貨商活動看板</span><button class=\"ds-tab\" aria-pressed=\"true\">月曆</button><button class=\"ds-tab\" aria-pressed=\"false\">清單</button><button class=\"ds-tab\" aria-pressed=\"false\">卡片</button></nav>",
+      "css": ".ds-binding { display: flex; align-items: center; gap: 0.25rem; min-height: 3.75rem; padding: 0 1.75rem; background: var(--binding, #1e2a4a); color: #ffffff; font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif; } .ds-brand { font-weight: 900; font-size: 1.2rem; letter-spacing: 0.02em; margin-right: 1.25rem; } .ds-tab { border: 0; background: none; color: var(--binding-mute, #c9d2ea); padding: 0.45rem 0.9rem; border-radius: 6px; font: 500 1rem 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; } .ds-tab:hover { color: #ffffff; background: var(--binding-2, #2b3a63); } .ds-tab:active { background: var(--binding-2, #2b3a63); } .ds-tab[aria-pressed='true'] { background: #ffffff; color: #1e2a4a; font-weight: 700; } .ds-tab:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }"
+    },
+    {
+      "name": "撕頁 Today Leaf",
+      "kind": "custom",
+      "refersTo": "leaf",
+      "description": "撕下來的今天那一頁：紅色月份帶、Archivo 巨型日數字、星期與到期註記。",
+      "html": "<div class=\"ds-leaf\"><p class=\"ds-leaf-month\">2026 年 12 月</p><p class=\"ds-leaf-day\">19</p><p class=\"ds-leaf-weekday\">星期六</p><p class=\"ds-leaf-note\">距 12/31 還有 12 天</p></div>",
+      "css": ".ds-leaf { width: 12.5rem; background: var(--paper, #ffffff); border: 1px solid var(--rule, #e3e0d8); border-radius: 0.625rem; box-shadow: var(--shadow, 0 1px 2px rgba(26, 29, 38, 0.06), 0 4px 14px rgba(26, 29, 38, 0.05)); text-align: center; overflow: hidden; font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif; color: var(--ink, #1a1d26); } .ds-leaf p { margin: 0; } .ds-leaf-month { background: var(--red, #c8102e); color: #ffffff; font-weight: 700; font-size: 0.88rem; padding: 0.35rem 0; } .ds-leaf-day { font: 800 4.6rem/1 'Archivo', 'Noto Sans TC', sans-serif; color: var(--red-ink, #b00e28); padding: 0.6rem 0 0.1rem; font-variant-numeric: tabular-nums; } .ds-leaf-weekday { font-weight: 700; } .ds-leaf-note { font-size: 0.78rem; color: var(--mute, #5a5f6e); padding: 0.15rem 0.5rem 0.7rem; }"
+    },
+    {
+      "name": "分段控制 Seg Control",
+      "kind": "input",
+      "refersTo": "seg-button",
+      "description": "狀態與對象篩選；選中為深藍底白字。",
+      "html": "<div class=\"ds-seg\" role=\"group\" aria-label=\"活動狀態\"><button aria-pressed=\"true\">進行中＋即將開始</button><button aria-pressed=\"false\">全部</button><button aria-pressed=\"false\">已結束</button></div>",
+      "css": ".ds-seg { display: inline-flex; background: var(--paper, #ffffff); border: 1px solid var(--rule, #e3e0d8); border-radius: 8px; overflow: hidden; font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif; } .ds-seg button { border: 0; background: none; color: var(--ink, #1a1d26); padding: 0.42rem 0.85rem; font: 400 1rem 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif; cursor: pointer; white-space: nowrap; transition: background 0.15s ease; } .ds-seg button + button { border-left: 1px solid var(--rule-soft, #eeebe4); } .ds-seg button:hover { background: var(--paper-2, #faf8f3); } .ds-seg button:active { background: var(--rule-soft, #eeebe4); } .ds-seg button[aria-pressed='true'] { background: var(--binding, #1e2a4a); color: #ffffff; font-weight: 700; } .ds-seg button:focus-visible { outline: 2px solid var(--focus, #1e2a4a); outline-offset: -2px; }"
+    },
+    {
+      "name": "期貨商色籤 Broker Chip",
+      "kind": "chip",
+      "refersTo": "broker-chip",
+      "description": "13 家同等列出的篩選籤：色方塊、名稱、Archivo 檔數；0 檔淡化、失敗轉紅。",
+      "html": "<div class=\"ds-brokers\"><button class=\"ds-chip\" style=\"--b:#C0122C\" aria-pressed=\"false\"><i></i>元大<b>4</b></button><button class=\"ds-chip\" style=\"--b:#0D3F8F\" aria-pressed=\"true\"><i></i>富邦<b>2</b></button><button class=\"ds-chip is-empty\" style=\"--b:#6D4C41\" aria-pressed=\"false\"><i></i>兆豐<b>0</b></button><button class=\"ds-chip is-failed\" style=\"--b:#00695C\" aria-pressed=\"false\"><i></i>國泰<b>1</b></button></div>",
+      "css": ".ds-brokers { display: flex; flex-wrap: wrap; gap: 0.4rem; font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif; } .ds-chip { display: inline-flex; align-items: center; gap: 0.4rem; border: 1px solid var(--rule, #e3e0d8); background: var(--paper, #ffffff); color: var(--ink, #1a1d26); border-radius: 999px; padding: 0.22rem 0.7rem 0.22rem 0.55rem; font: 400 0.86rem 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif; cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease; } .ds-chip:hover { border-color: var(--mute, #5a5f6e); } .ds-chip:active { background: var(--paper-2, #faf8f3); } .ds-chip:focus-visible { outline: 2px solid var(--focus, #1e2a4a); outline-offset: 2px; } .ds-chip i { width: 0.6rem; height: 0.6rem; border-radius: 2px; background: var(--b); } .ds-chip b { font: 700 0.86rem 'Archivo', 'Noto Sans TC', sans-serif; font-variant-numeric: tabular-nums; } .ds-chip.is-empty { color: var(--mute, #5a5f6e); } .ds-chip.is-empty i { opacity: 0.45; } .ds-chip.is-failed { color: var(--bad, #b00e28); border-color: currentColor; } .ds-chip[aria-pressed='true'] { background: var(--binding, #1e2a4a); border-color: var(--binding, #1e2a4a); color: #ffffff; }"
+    },
+    {
+      "name": "月曆色條 Calendar Bars",
+      "kind": "custom",
+      "refersTo": "calendar-bar",
+      "description": "一檔活動的一段日期：實心（確定）、已結束、沒有結束日（斜紋虛框）、讀不到期間、⚠ 可能讀錯；背後是週末淡紅欄、結算綠虛線與今天紅線。",
+      "html": "<div class=\"ds-track\"><i class=\"ds-wk\" style=\"left:20%\"></i><i class=\"ds-wk\" style=\"left:25%\"></i><i class=\"ds-settle\" style=\"left:55%\"></i><i class=\"ds-today\" style=\"left:35%\"></i><div class=\"ds-row\"><span class=\"ds-bar\" style=\"--b:#C0122C;left:5%;width:50%\"><span>最高 $3,000</span></span></div><div class=\"ds-row\"><span class=\"ds-bar is-open\" style=\"--b:#0E7490;left:30%;width:70%\"><span>沒有結束日</span></span></div><div class=\"ds-row\"><span class=\"ds-bar is-ended\" style=\"--b:#6D45A8;left:0;width:30%\"><span>已結束</span></span></div><div class=\"ds-row\"><span class=\"ds-bar is-suspect\" style=\"--b:#B23A0B;left:40%;width:35%\"><span>期間可能讀錯</span></span></div><div class=\"ds-row\"><span class=\"ds-bar is-unknown\"><span>期間讀不到</span></span></div></div>",
+      "css": ".ds-track { position: relative; width: 36rem; background: var(--paper, #ffffff); border: 1px solid var(--rule, #e3e0d8); border-radius: 0.625rem; overflow: hidden; font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif; } .ds-track > i { position: absolute; top: 0; bottom: 0; } .ds-wk { width: 5%; background: var(--red-wash, #fbf1f1); } .ds-settle { border-left: 2px dashed var(--settle, #2f7a52); } .ds-today { width: 2px; margin-left: -1px; background: var(--red, #c8102e); z-index: 3; } .ds-row { position: relative; height: 2.75rem; border-bottom: 1px solid var(--rule-soft, #eeebe4); z-index: 2; } .ds-row:last-child { border-bottom: 0; } .ds-row:hover { background: color-mix(in srgb, var(--paper-2, #faf8f3) 70%, transparent); } .ds-bar { position: absolute; top: 0.6rem; height: 1.55rem; min-width: 0.6rem; border-radius: 5px; background: var(--b); color: #ffffff; font-size: 0.76rem; font-weight: 700; display: flex; align-items: center; padding: 0 0.5rem; overflow: hidden; white-space: nowrap; box-sizing: border-box; } .ds-bar span { overflow: hidden; text-overflow: ellipsis; } .ds-bar.is-ended { background: color-mix(in srgb, var(--b) 18%, var(--paper, #ffffff)); color: var(--mute, #5a5f6e); } .ds-bar.is-open { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--b) 14%, var(--paper, #ffffff)) 0 6px, var(--paper, #ffffff) 6px 12px); border: 1.5px dashed var(--b); color: var(--ink, #1a1d26); } .ds-bar.is-unknown { left: 0; right: 0; background: repeating-linear-gradient(135deg, var(--paper, #ffffff) 0 6px, var(--hatch, #eef1f7) 6px 12px); border: 1.5px dashed var(--rule, #e3e0d8); color: var(--mute, #5a5f6e); font-weight: 500; } .ds-bar.is-suspect { outline: 2px solid var(--warn, #b45309); outline-offset: 1px; }"
+    },
+    {
+      "name": "狀態標籤 Pills",
+      "kind": "chip",
+      "refersTo": "pill",
+      "description": "印在紙上的小籤：進行中綠、即將開始深藍、已結束淡墨、最高獎勵墨色 Archivo。",
+      "html": "<p class=\"ds-meta\"><span class=\"ds-pill is-active\">進行中</span><span class=\"ds-pill is-upcoming\">即將開始</span><span class=\"ds-pill\">已結束</span><span class=\"ds-pill is-value\">最高 $3,000</span><span class=\"ds-pill\">新戶</span></p>",
+      "css": ".ds-meta { margin: 0; display: flex; flex-wrap: wrap; gap: 0.3rem; font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif; } .ds-pill { display: inline-block; font-size: 0.76rem; line-height: 1.5; padding: 0.05rem 0.55rem; border-radius: 999px; background: var(--paper-2, #faf8f3); border: 1px solid var(--rule, #e3e0d8); color: var(--mute, #5a5f6e); white-space: nowrap; } .ds-pill.is-active { color: var(--green, #2e7d4f); border-color: color-mix(in srgb, var(--green, #2e7d4f) 40%, var(--rule, #e3e0d8)); font-weight: 700; } .ds-pill.is-upcoming { color: var(--binding, #1e2a4a); border-color: color-mix(in srgb, var(--binding, #1e2a4a) 35%, var(--rule, #e3e0d8)); font-weight: 700; } .ds-pill.is-value { color: var(--ink, #1a1d26); border-color: var(--rule, #e3e0d8); font-weight: 700; font-family: 'Archivo', 'Noto Sans TC', sans-serif; }"
+    },
+    {
+      "name": "活動卡片 Campaign Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "白紙卡片：banner 縮圖、活動名、pill 列、Archivo 期間、底部前往連結。",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-pic\"></div><div class=\"ds-card-body\"><h3><a href=\"#\">開戶交易抽好禮</a></h3><p class=\"ds-card-meta\"><span class=\"ds-card-pill\">進行中</span><span class=\"ds-card-pill is-value\">最高 $3,000</span></p><p class=\"ds-period\">2026/12/01 – 2026/12/31</p><div class=\"ds-card-foot\"><span>首見 12/02</span><a class=\"ds-go\" href=\"#\">前往活動頁 <svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 4.5h5.5V10M19.5 4.5 11 13M17 13.5v5a1 1 0 0 1-1 1H5.5a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h5\"/></svg></a></div></div></article>",
+      "css": ".ds-card { display: flex; flex-direction: column; width: 20rem; background: var(--paper, #ffffff); border: 1px solid var(--rule, #e3e0d8); border-radius: 0.625rem; box-shadow: var(--shadow, 0 1px 2px rgba(26, 29, 38, 0.06), 0 4px 14px rgba(26, 29, 38, 0.05)); overflow: hidden; font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif; color: var(--ink, #1a1d26); } .ds-card-pic { aspect-ratio: 16 / 6; background: var(--paper-2, #faf8f3); } .ds-card-body { display: flex; flex-direction: column; gap: 0.55rem; padding: 0.85rem 1rem 0.9rem; } .ds-card h3 { margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.45; } .ds-card h3 a { color: inherit; text-decoration: none; } .ds-card h3 a:hover { text-decoration: underline; } .ds-card a:focus-visible { outline: 2px solid var(--focus, #1e2a4a); outline-offset: 2px; border-radius: 4px; } .ds-card-meta { margin: 0; display: flex; gap: 0.3rem; flex-wrap: wrap; } .ds-card-pill { font-size: 0.76rem; padding: 0.05rem 0.55rem; border-radius: 999px; background: var(--paper-2, #faf8f3); border: 1px solid var(--rule, #e3e0d8); color: var(--green, #2e7d4f); font-weight: 700; } .ds-card-pill.is-value { color: var(--ink, #1a1d26); font-family: 'Archivo', 'Noto Sans TC', sans-serif; } .ds-period { margin: 0; font: 500 0.86rem 'Archivo', 'Noto Sans TC', sans-serif; font-variant-numeric: tabular-nums; } .ds-card-foot { padding-top: 0.55rem; border-top: 1px solid var(--rule-soft, #eeebe4); display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--mute, #5a5f6e); } .ds-go { display: inline-flex; align-items: center; gap: 0.3rem; font-weight: 700; color: var(--ink, #1a1d26); text-decoration: none; } .ds-go:hover { text-decoration: underline; } .ds-go:active { color: var(--mute, #5a5f6e); }"
+    },
+    {
+      "name": "按鈕 Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "紙上的次要動作（例如月曆前後翻頁）。",
+      "html": "<div class=\"ds-btns\"><button class=\"ds-btn\"><svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m14.5 6-6 6 6 6\"/></svg>前 30 天</button><button class=\"ds-btn\">今天</button><button class=\"ds-btn\" disabled>後 30 天</button></div>",
+      "css": ".ds-btns { display: flex; gap: 0.5rem; } .ds-btn { display: inline-flex; align-items: center; gap: 0.3rem; border: 1px solid var(--rule, #e3e0d8); background: var(--paper, #ffffff); color: var(--ink, #1a1d26); border-radius: 8px; padding: 0.35rem 0.75rem; cursor: pointer; font: 400 0.88rem 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif; } .ds-btn:hover:not(:disabled) { border-color: var(--mute, #5a5f6e); } .ds-btn:active:not(:disabled) { background: var(--paper-2, #faf8f3); } .ds-btn:focus-visible { outline: 2px solid var(--focus, #1e2a4a); outline-offset: 2px; } .ds-btn:disabled { color: var(--mute, #5a5f6e); opacity: 0.55; cursor: default; }"
+    },
+    {
+      "name": "空狀態 Empty State",
+      "kind": "card",
+      "refersTo": "empty-state",
+      "description": "誠實的空白頁：虛框白紙；讀取失敗時虛框轉失敗紅。",
+      "html": "<div class=\"ds-empty\"><p class=\"ds-empty-title\">沒有符合條件的活動</p><p>換個篩選條件，或看看「全部」。</p></div><div class=\"ds-empty is-error\"><p class=\"ds-empty-title\">活動資料讀取失敗</p><p>請稍後重新整理。</p></div>",
+      "css": ".ds-empty { background: var(--paper, #ffffff); border: 1px dashed var(--rule, #e3e0d8); border-radius: 0.625rem; padding: 2.5rem 2rem; text-align: center; color: var(--mute, #5a5f6e); font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif; margin-bottom: 0.75rem; } .ds-empty p { margin: 0 0 0.75rem; } .ds-empty p:last-child { margin-bottom: 0; } .ds-empty-title { color: var(--ink, #1a1d26); font-weight: 700; font-size: 1.1rem; } .ds-empty.is-error { border-color: var(--bad, #b00e28); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "辦公室掛牆交易月曆",
+    "overview": "**Creative North Star: \"辦公室掛牆交易月曆\"**\n\n活動的本質是一段日期，所以整個看板就是一本掛在辦公室牆上的月曆：深藍裝訂條夾住頂端，米灰牆面上貼著白色日曆紙，每一檔活動是一條跨過日期格的色條，今天是撕下來的那一頁。看的人站在牆前一眼就要讀出「今天幾號、哪幾檔快到期、誰沒活動、誰抓壞了」，所以版面只用月曆本來就有的材料說話：日期格、週末的淡紅、結算日的虛線、今天的紅線、每家一個固定的色標。\n\n這個世界刻意拒絕「灰底卡片牆加一個強調色的 SaaS 後台」。紙是平的、印刷感的，陰影只有紙張貼在牆上那一點點浮起；顏色的意義來自日曆慣例（國曆紅是日子，深藍是裝訂），而不是品牌裝飾。讀不到的資訊不偽裝成確定：沒有結束日的活動畫成斜紋虛框，讀錯的期間外框亮橘色警示。\n\n深色模式是同一本月曆在夜間的樣子：牆面與紙轉為深藍灰，國曆紅提亮成粉紅系文字色，裝訂條更深；結構、符號與意義完全不變。",
+    "keyCharacteristics": [
+      "深藍裝訂頂欄＋米灰牆面＋白色日曆紙，三層材質固定不變。",
+      "國曆紅只標日子與到期：今天、週末、撕頁日期、剩餘天數與頭條數字。",
+      "13 家期貨商各有一個固定色，色標、色條、區塊標題同色。",
+      "日期與數字一律用 Archivo 等寬數字；文字一律 Noto Sans TC。",
+      "不確定的資料用斜紋與虛線畫出，絕不畫成實心色條。"
+    ],
+    "rules": [
+      {
+        "name": "The 國曆紅 Rule",
+        "body": "紅色只屬於「日子」：今天、週末、撕頁日期、距到期的天數與頭條裡的到期數字；獎勵金額、按鈕、外框、裝飾都不准用紅。",
+        "section": "colors"
+      },
+      {
+        "name": "The One Broker, One Colour Rule",
+        "body": "一家期貨商在整站只有一個顏色，透過 `--b` 傳給色籤方塊、月曆左欄色標、色條、清單「期貨商」欄與卡片區塊標題；新增元件要標示期貨商時，一律讀同一個 `--b`，不得另配色。",
+        "section": "colors"
+      },
+      {
+        "name": "The Binding Rule",
+        "body": "深藍只出現在裝訂條與「被選中」的狀態上；它代表「你正在看的是這個」，不拿來當一般強調色。",
+        "section": "colors"
+      },
+      {
+        "name": "The Typeset Numeral Rule",
+        "body": "凡是日期、天數、檔數、金額，都用 Archivo 等寬數字；中文說明文字不用 Archivo。檢驗：把任何一個數字欄位上下對齊，位數必須對得整齊。",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper-on-Wall Rule",
+        "body": "只有「一張紙」才有陰影，而且全站只有一種陰影；控制項與標籤貼平在紙上。",
+        "section": "elevation"
+      },
+      {
+        "name": "The Honest Hatch Rule",
+        "body": "沒有結束日或讀不到期間的活動，必須畫成斜紋＋虛框，永遠不能畫成實心色條；實心色條只代表起訖都讀到的確定期間。",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** 把活動畫成跨過日期格的色條，並讓今天紅線、週末淡紅欄、結算綠虛線永遠可見。",
+      "**Do** 用 `--b` 傳期貨商固定色，色標、色條與區塊標題三處同色。",
+      "**Do** 讓 13 家期貨商都出現在色籤列與卡片區塊裡，0 檔的以淡墨與虛框呈現，抓取失敗的以失敗紅＋失敗圖示＋文字呈現。",
+      "**Do** 所有日期、天數、金額使用 Archivo 等寬數字（`font-variant-numeric: tabular-nums`）。",
+      "**Do** 新的文字配色在淺色與深色都量到 4.5:1 以上再上線。",
+      "**Do** 只在紙張（撕頁、月曆、清單、卡片）上使用 Paper Lift 陰影。"
+    ],
+    "donts": [
+      "**Don't** 做成灰底卡片牆加一個強調色的 SaaS 後台。",
+      "**Don't** 把國曆紅用在獎勵金額、按鈕、外框或裝飾上；紅色只標日子與到期。",
+      "**Don't** 把沒有結束日或讀不到期間的活動畫成實心色條。",
+      "**Don't** 為同一家期貨商另配第二個顏色，也不要讓兩家共用一色。",
+      "**Don't** 讓「沒活動」和「抓取失敗」長得一樣：前者淡墨虛框，後者失敗紅加圖示與文字。",
+      "**Don't** 在 Noto Sans TC 與 Archivo 之外加入第三個字族。"
+    ]
+  }
+}
